@@ -5,11 +5,14 @@
   "type": "module",
   "main": "dist/server.js",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
-    "build": "tsc",
-    "start": "node dist/server.js",
-    "typecheck": "tsc --noEmit"
-  },
+  "dev": "tsx watch src/server.ts",
+  "build": "tsc",
+  "start": "node dist/server.js",
+  "typecheck": "tsc --noEmit",
+  "db:generate": "drizzle-kit generate",
+  "db:migrate": "drizzle-kit migrate",
+  "db:studio": "drizzle-kit studio"
+},
   "keywords": [],
   "author": "Mohammad Nazzal",
   "license": "MIT",
@@ -17,10 +20,13 @@
   "dependencies": {
     "@fastify/cors": "^11.4.3",
     "dotenv": "^18.0.10",
-    "fastify": "^5.12.10"
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.12.10",
+    "postgres": "^4.3.0"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
+    "drizzle-kit": "^0.31.11",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   }

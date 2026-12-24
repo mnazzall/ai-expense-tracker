@@ -1,5 +1,6 @@
 import Fastify from "fastify";
 import cors from "@fastify/cors";
+import { closeDatabase } from "./db/index.js";
 import healthRoutes from "./routes/health.routes.js";
 
 export async function buildApp() {
@@ -13,6 +14,10 @@ export async function buildApp() {
     });
     
     await app.register(healthRoutes);
+
+    app.addHook("onClose", async () => {
+    await closeDatabase();
+    });
 
     return app;
 }
